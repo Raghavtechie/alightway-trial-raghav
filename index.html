@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Residential Plots in Aliganj, Lucknow | Neem Court</title>
+  <meta name="description" content="Residential plots in Aliganj, Lucknow from ₹35 lakh. See the location, plot sizes and answers to common questions, then book a site visit.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="notice">Trial task: the project, prices and images are placeholders.</p>
+
+  <header class="site-header">
+    <a class="logo" href="#home">Neem Court</a>
+    <a class="header-link" href="#enquiry">Enquire</a>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>Build your own home in Aliganj</h1>
+      <p class="hero-text">Residential plots on wide roads, close to schools, shops and the metro.</p>
+      <p class="price">Plots from <strong>₹35 lakh</strong></p>
+      <a class="button" href="#enquiry">Enquire Now</a>
+      <img src="images/site-plan.svg" alt="Site plan showing plots on both sides of the main road and a central park" width="800" height="500">
+    </section>
+
+    <section id="highlights">
+      <h2>What you get</h2>
+      <ul class="highlight-list">
+        <li>
+          <h3>Wide internal roads</h3>
+          <p>30 ft roads, so two cars can pass easily.</p>
+        </li>
+        <li>
+          <h3>Water and electricity</h3>
+          <p>Connection points ready at every plot.</p>
+        </li>
+        <li>
+          <h3>A park in the middle</h3>
+          <p>Open green space within a short walk of each plot.</p>
+        </li>
+        <li>
+          <h3>Gated entry</h3>
+          <p>One main gate with a guard room.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="location" class="tinted">
+      <h2>Location</h2>
+      <p>Aliganj is an established residential area in north Lucknow.</p>
+      <ul class="place-list">
+        <li><span>Metro station</span> <span>10 min</span></li>
+        <li><span>School</span> <span>5 min</span></li>
+        <li><span>Hospital</span> <span>12 min</span></li>
+      </ul>
+      <p class="small">Travel times are placeholders.</p>
+      <iframe class="map" title="Map of Aliganj, Lucknow" loading="lazy"
+              src="https://www.google.com/maps?q=Aliganj,Lucknow&output=embed"></iframe>
+    </section>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <div class="gallery-grid">
+        <img src="images/gate.svg" alt="Main entrance gate with a guard room" width="800" height="500" loading="lazy">
+        <img src="images/road.svg" alt="Internal road with trees on both sides" width="800" height="500" loading="lazy">
+        <img src="images/park.svg" alt="Central park with a walking path" width="800" height="500" loading="lazy">
+      </div>
+    </section>
+
+    <section id="faq" class="tinted">
+      <h2>Questions buyers ask</h2>
+      <details>
+        <summary>What plot sizes are available?</summary>
+        <p>1,000, 1,500 and 2,000 sq ft. Corner plots cost a little more.</p>
+      </details>
+      <details>
+        <summary>Can I get a home loan for a plot?</summary>
+        <p>Many banks offer plot loans. The amount depends on your income and the bank's rules.</p>
+      </details>
+      <details>
+        <summary>Which papers should I check?</summary>
+        <p>Check the title papers, the approved layout and the RERA registration. A real project would show its RERA number here.</p>
+      </details>
+      <details>
+        <summary>Can I visit the site before I decide?</summary>
+        <p>Yes. Send an enquiry and we will call you to fix a time.</p>
+      </details>
+    </section>
+
+    <section id="enquiry">
+      <h2>Book a site visit</h2>
+      <p>Leave your number and we will call you back.</p>
+      <form id="enquiry-form">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+
+        <label for="phone">Mobile number</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" required>
+
+        <label for="budget">Budget</label>
+        <select id="budget" name="budget" required>
+          <option value="">Choose a range</option>
+          <option value="35-50 lakh">₹35 to 50 lakh</option>
+          <option value="50-75 lakh">₹50 to 75 lakh</option>
+          <option value="75 lakh+">Above ₹75 lakh</option>
+        </select>
+
+        <button class="button" type="submit">Send enquiry</button>
+        <p id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Neem Court, Aliganj, Lucknow. Placeholder project for a trial task.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

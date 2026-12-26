@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+<rect width="800" height="500" fill="#dcebf0"/><rect y="370" width="800" height="130" fill="#a9a69e"/><path d="M0 300H200V370H0zM600 300H800V370H600z" fill="#d9b48f"/>
+<path d="M200 170h50v200h-50zM550 170h50v200h-50z" fill="#b3472b"/><path d="M180 130H620V180H180z" fill="#1f5a3d"/>
+<text x="400" y="166" fill="#fff" font-family="Arial" font-size="32" text-anchor="middle">NEEM COURT</text>
+<path d="M262 260H395V370H262zM405 260H538V370H405zM295 260V370M328 260V370M361 260V370M438 260V370M471 260V370M504 260V370" fill="none" stroke="#26302a" stroke-width="6"/>
+<path d="M640 240h110v130H640z" fill="#f7f2e8"/><path d="M625 240h140l-20-35H645z" fill="#b3472b"/><path d="M665 270h60v40h-60z" fill="#6f9fb0"/>
+<path d="M80 250v62" stroke="#7a5638" stroke-width="8"/><circle cx="80" cy="244" r="44" fill="#3f8059"/>
+</svg>
