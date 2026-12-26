@@ -1,9 +1,18 @@
 # Alightway Trial
 
-Work from my 7-day Web Developer Intern trial at Alightway Solutions, 26 December 2026 to 1 January 2027.
+Landing page for a placeholder residential plot project in Aliganj, Lucknow. Built with plain HTML, CSS and JavaScript.
 
-## Tasks
-
-| Task | Status | Live link |
+| Task | Due | Status |
 |---|---|---|
-| To be added | Not started | |
+| 1. Property landing page | 28 Dec | In progress: content and phone layout done |
+| 2. Visit logger | 31 Dec | Not started |
+
+## Still to do in Task 1
+
+- Desktop layout
+- Form validation
+- Send the form with the campaign values from the URL
+
+## Run it
+
+Open `index.html` in a browser.
