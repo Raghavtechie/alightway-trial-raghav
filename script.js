@@ -1,7 +1,49 @@
 const form = document.querySelector('#enquiry-form');
 const formMessage = document.querySelector('#form-message');
 
+// Each function returns an error message, or an empty string if the value is fine.
+const checks = {
+  name: (value) => (value.trim() === '' ? 'Please enter your name.' : ''),
+
+  phone: (value) => {
+    const digits = value.replace(/[\s-]/g, ''); // people often type 98765 43210
+    if (digits === '') return 'Please enter your mobile number.';
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      return 'Enter a 10-digit mobile number starting with 6, 7, 8 or 9.';
+    }
+    return '';
+  },
+
+  budget: (value) => (value === '' ? 'Please choose a budget.' : ''),
+};
+
+function checkField(field) {
+  const error = checks[field.name](field.value);
+  document.querySelector(`#${field.name}-error`).textContent = error;
+  field.setAttribute('aria-invalid', error !== '');
+  return error === '';
+}
+
+const fields = [form.elements.name, form.elements.phone, form.elements.budget];
+
+form.noValidate = true; // use our messages instead of the browser's pop-ups
+
+for (const field of fields) {
+  // Once a field is marked wrong, check it again as the visitor corrects it.
+  field.addEventListener('input', () => {
+    if (field.getAttribute('aria-invalid') === 'true') checkField(field);
+  });
+}
+
 form.addEventListener('submit', (event) => {
   event.preventDefault(); // stops the page reloading with the phone number in the URL
-  formMessage.textContent = 'This form is not connected yet. Nothing was sent.';
+  formMessage.textContent = '';
+
+  const wrongFields = fields.filter((field) => !checkField(field));
+  if (wrongFields.length > 0) {
+    wrongFields[0].focus();
+    return;
+  }
+
+  formMessage.textContent = 'Your details look correct, but sending is not connected yet.';
 });

@@ -17,10 +17,12 @@
 
   <main>
     <section id="home" class="hero">
-      <h1>Build your own home in Aliganj</h1>
-      <p class="hero-text">Residential plots on wide roads, close to schools, shops and the metro.</p>
-      <p class="price">Plots from <strong>₹35 lakh</strong></p>
-      <a class="button" href="#enquiry">Enquire Now</a>
+      <div class="hero-content">
+        <h1>Build your own home in Aliganj</h1>
+        <p class="hero-text">Residential plots on wide roads, close to schools, shops and the metro.</p>
+        <p class="price">Plots from <strong>₹35 lakh</strong></p>
+        <a class="button" href="#enquiry">Enquire Now</a>
+      </div>
       <img src="images/site-plan.svg" alt="Site plan showing plots on both sides of the main road and a central park" width="800" height="500">
     </section>
 
@@ -91,18 +93,21 @@
       <p>Leave your number and we will call you back.</p>
       <form id="enquiry-form">
         <label for="name">Full name</label>
-        <input id="name" name="name" type="text" autocomplete="name" required>
+        <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" required>
+        <p class="error" id="name-error"></p>
 
         <label for="phone">Mobile number</label>
-        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" required>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" aria-describedby="phone-error" required>
+        <p class="error" id="phone-error"></p>
 
         <label for="budget">Budget</label>
-        <select id="budget" name="budget" required>
+        <select id="budget" name="budget" aria-describedby="budget-error" required>
           <option value="">Choose a range</option>
           <option value="35-50 lakh">₹35 to 50 lakh</option>
           <option value="50-75 lakh">₹50 to 75 lakh</option>
           <option value="75 lakh+">Above ₹75 lakh</option>
         </select>
+        <p class="error" id="budget-error"></p>
 
         <button class="button" type="submit">Send enquiry</button>
         <p id="form-message" role="status"></p>

@@ -4,13 +4,11 @@ Landing page for a placeholder residential plot project in Aliganj, Lucknow. Bui
 
 | Task | Due | Status |
 |---|---|---|
-| 1. Property landing page | 28 Dec | In progress: content and phone layout done |
+| 1. Property landing page | 28 Dec | In progress: layout and form validation done |
 | 2. Visit logger | 31 Dec | Not started |
 
 ## Still to do in Task 1
 
-- Desktop layout
-- Form validation
 - Send the form with the campaign values from the URL
 
 ## Run it
