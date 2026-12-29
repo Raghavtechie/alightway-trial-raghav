@@ -4,12 +4,10 @@ Landing page for a placeholder residential plot project in Aliganj, Lucknow. Bui
 
 | Task | Due | Status |
 |---|---|---|
-| 1. Property landing page | 28 Dec | In progress: layout and form validation done |
-| 2. Visit logger | 31 Dec | Not started |
+| 1. Property landing page | 28 Dec | Done |
+| 2. Visit logger | 31 Dec | In progress: visits are logged, visitor tags are next |
 
-## Still to do in Task 1
-
-- Send the form with the campaign values from the URL
+Live page: https://alightway-trial-raghav.vercel.app
 
 ## Run it
 

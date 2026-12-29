@@ -2,7 +2,7 @@
 // script.js also uses SHEET_URL, campaign and sendToSheet, so this file must load first.
 
 // Web app URL from google-apps-script/Code.gs
-const SHEET_URL = '';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbw9cW8SVnE6iJ-pinG7gpnBTu402PTsRs1WHrvr6b90W4wS8id1glui5mbqTpQJ_BlZxg/exec';
 
 // Values that ads add to the page address, for example ?utm_source=facebook
 const urlParams = new URLSearchParams(window.location.search);
