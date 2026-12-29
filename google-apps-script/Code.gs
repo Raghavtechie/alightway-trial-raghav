@@ -1,37 +1,52 @@
 // Runs inside the Google Sheet (Extensions > Apps Script).
-// Receives the enquiry form and adds one row to the "Enquiries" tab.
+// Receives data from the landing page and adds one row to the matching tab.
 
-const SHEET_NAME = 'Enquiries';
-const COLUMNS = ['name', 'phone', 'budget', 'utm_source', 'utm_campaign', 'utm_content', 'fbclid'];
+const CAMPAIGN_COLUMNS = ['utm_source', 'utm_campaign', 'utm_content', 'fbclid'];
+
+const TABS = {
+  visit: {
+    name: 'Visits',
+    columns: ['visit_id', 'page', 'referrer', 'user_agent', 'screen_size'].concat(CAMPAIGN_COLUMNS),
+  },
+  enquiry: {
+    name: 'Enquiries',
+    columns: ['visit_id', 'name', 'phone', 'budget'].concat(CAMPAIGN_COLUMNS),
+  },
+};
 
 function doPost(e) {
   const data = e.parameter;
 
   // Check again here, because anyone can send data to this URL without using the page.
-  if (!data.name || !data.name.trim() || !/^[6-9]\d{9}$/.test(data.phone) || !data.budget) {
-    return reply({ ok: false });
-  }
+  if (!isValid(data)) return reply({ ok: false });
 
-  // Two enquiries can arrive together. The lock makes them wait for each other.
+  // Two rows can arrive together. The lock makes them wait for each other.
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const row = [new Date()].concat(COLUMNS.map((column) => asText(data[column])));
-    getSheet().appendRow(row);
+    addRow(TABS[data.event], data);
   } finally {
     lock.releaseLock();
   }
   return reply({ ok: true });
 }
 
-function getSheet() {
-  const file = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = file.getSheetByName(SHEET_NAME);
-  if (!sheet) {
-    sheet = file.insertSheet(SHEET_NAME);
-    sheet.appendRow(['time'].concat(COLUMNS));
+function isValid(data) {
+  if (data.event === 'visit') return Boolean(data.visit_id);
+  if (data.event === 'enquiry') {
+    return Boolean(data.name && data.name.trim() && data.budget) && /^[6-9]\d{9}$/.test(data.phone);
   }
-  return sheet;
+  return false;
+}
+
+function addRow(tab, data) {
+  const file = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = file.getSheetByName(tab.name);
+  if (!sheet) {
+    sheet = file.insertSheet(tab.name);
+    sheet.appendRow(['time'].concat(tab.columns));
+  }
+  sheet.appendRow([new Date()].concat(tab.columns.map((column) => asText(data[column]))));
 }
 
 // The apostrophe tells Sheets to keep the value as text, so "=1+1" never runs as a formula.

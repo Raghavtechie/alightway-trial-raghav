@@ -1,15 +1,3 @@
-// Web app URL from google-apps-script/Code.gs
-const SHEET_URL = '';
-
-// Values that ads add to the page address, for example ?utm_source=facebook
-const urlParams = new URLSearchParams(window.location.search);
-const campaign = {
-  utm_source: urlParams.get('utm_source') || '',
-  utm_campaign: urlParams.get('utm_campaign') || '',
-  utm_content: urlParams.get('utm_content') || '',
-  fbclid: urlParams.get('fbclid') || '',
-};
-
 const form = document.querySelector('#enquiry-form');
 const formMessage = document.querySelector('#form-message');
 const submitButton = form.querySelector('button');
@@ -51,20 +39,6 @@ for (const field of fields) {
   });
 }
 
-async function sendEnquiry() {
-  const response = await fetch(SHEET_URL, {
-    method: 'POST',
-    body: new URLSearchParams({
-      name: form.elements.name.value.trim(),
-      phone: cleanPhone(form.elements.phone.value),
-      budget: form.elements.budget.value,
-      ...campaign,
-    }),
-  });
-  const result = await response.json();
-  if (!result.ok) throw new Error('The sheet did not accept the enquiry');
-}
-
 form.addEventListener('submit', async (event) => {
   event.preventDefault(); // stops the page reloading with the phone number in the URL
   formMessage.textContent = '';
@@ -78,7 +52,12 @@ form.addEventListener('submit', async (event) => {
   submitButton.disabled = true; // stops a double tap sending two enquiries
   formMessage.textContent = 'Sending...';
   try {
-    await sendEnquiry();
+    await sendToSheet({
+      event: 'enquiry',
+      name: form.elements.name.value.trim(),
+      phone: cleanPhone(form.elements.phone.value),
+      budget: form.elements.budget.value,
+    });
     form.reset();
     formMessage.textContent = 'Thank you. We will call you soon.';
   } catch (error) {
