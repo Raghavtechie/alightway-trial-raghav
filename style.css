@@ -126,6 +126,11 @@ section {
   cursor: pointer;
 }
 
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 /* Highlights and location */
 .highlight-list,
 .place-list {
